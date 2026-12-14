@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายงานปฏิบัติการที่ 4 - Bottom Navigation และ Route Stack</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm 16mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Sarabun", "Leelawadee UI", "Tahoma", "Segoe UI", sans-serif;
+      color: #1f2937;
+      line-height: 1.55;
+      margin: 0;
+      padding: 0;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    .cover-header {
+      background: linear-gradient(135deg, #3949ab 0%, #283593 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .cover-header h1 {
+      margin: 0 0 6px 0;
+      font-size: 21px;
+      line-height: 1.3;
+    }
+
+    .cover-header p {
+      margin: 0;
+      font-size: 13.5px;
+      opacity: 0.92;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .meta-item strong {
+      color: #3949ab;
+    }
+
+    h2 {
+      font-size: 16px;
+      color: #283593;
+      border-left: 4px solid #3949ab;
+      padding-left: 10px;
+      margin: 18px 0 10px 0;
+      page-break-after: avoid;
+    }
+
+    p, ul, ol {
+      margin: 6px 0 10px 0;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef2ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .status-pass {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #0f172a;
+    }
+
+    .arch-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .flow-node {
+      background: #ffffff;
+      border: 1.5px solid #3949ab;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      text-align: center;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .flow-node strong {
+      display: block;
+      color: #283593;
+      margin-bottom: 2px;
+    }
+
+    .flow-arrow {
+      font-weight: bold;
+      color: #3949ab;
+      font-size: 16px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .shot-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .shot-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .shot-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+
+    .shot-card img {
+      width: 100%;
+      max-height: 285px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+    }
+
+    .shot-grid-3 .shot-card img {
+      max-height: 270px;
+    }
+
+    .shot-title {
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 12.5px;
+      margin: 8px 0 4px 0;
+    }
+
+    .shot-desc {
+      font-size: 11.8px;
+      color: #475569;
+      text-align: left;
+      margin: 0;
+    }
+
+    .test-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      page-break-inside: avoid;
+    }
+
+    .test-box pre {
+      margin: 8px 0 0 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: "Consolas", monospace;
+      font-size: 11.5px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="cover-header">
+    <div class="cover-badge">รายงานปฏิบัติการพัฒนาแอปพลิเคชันบนอุปกรณ์เคลื่อนที่ (Flutter)</div>
+    <h1>การพัฒนาระบบนำทางด้วย Bottom Navigation และ Route Stack สำหรับแอปพลิเคชันบันทึกกิจกรรม</h1>
+    <p>เอกสารสรุปผลการออกแบบ ทดลองใช้งาน และกรณีทดสอบบน Android Emulator (Pixel 8)</p>
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta-item"><strong>ผู้จัดทำ:</strong> นายอภิษิฐน์ มะสมัน (Aphisit Masaman)</div>
+    <div class="meta-item"><strong>รหัสนิสิต:</strong> 6720210055</div>
+    <div class="meta-item"><strong>อุปกรณ์ทดสอบ:</strong> Android Emulator (Pixel 8 • 1080×2400)</div>
+    <div class="meta-item"><strong>วันที่ทดสอบ:</strong> 14 ธันวาคม 2569 (2026)</div>
+  </div>
+
+  <h2>1. วัตถุประสงค์ของปฏิบัติการ</h2>
+  <ol>
+    <li>สามารถบูรณาการการนำทางแบบแถบเมนูด้านล่าง (<code>BottomNavigationBar</code>) ร่วมกับการซ้อนทับหน้าจอ (Route Stack) ได้</li>
+    <li>สามารถประยุกต์ใช้ <code>IndexedStack</code> เพื่อรักษาสถานะของหน้าจอ (เช่น ตำแหน่งการเลื่อนรายการ) เมื่อมีการสลับแท็บไปมาได้</li>
+    <li>สามารถรับ-ส่งข้อมูลกิจกรรม (<code>Activity</code> Object) ระหว่างหน้าจอผ่าน <code>MaterialPageRoute</code> และ Constructor ได้อย่างถูกต้อง</li>
+  </ol>
+
+  <h2>2. โครงสร้างและสถาปัตยกรรมระบบนำทาง</h2>
+  <div class="arch-box">
+    <div><strong>การไหลเวียนของหน้าจอ (Navigation Flow):</strong></div>
+    <div class="flow-steps">
+      <div class="flow-node"><strong>MyApp</strong><code>main.dart</code><br/>กำหนดธีมและหน้าแรก</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><strong>MainTabScreen</strong><code>IndexedStack</code><br/>สลับ 3 แท็บด้านล่าง</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><strong>ActivityListScreen</strong><code>ListView.builder</code><br/>กดการ์ดส่ง Object</div>
+      <div class="flow-arrow">⇄</div>
+      <div class="flow-node"><strong>ActivityDetailScreen</strong><code>Route Stack</code><br/>push / pop กลับ</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">ไฟล์โค้ด (<code>my_app/lib/</code>)</th>
+        <th>บทบาทและการทำงานหลัก</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>main.dart</code></td>
+        <td>ตั้งค่า Material 3 Theme (<code>Colors.indigo</code>) และกำหนด <code>home: const MainTabScreen()</code></td>
+      </tr>
+      <tr>
+        <td><code>models/activity.dart</code></td>
+        <td>กำหนดโมเดล <code>Activity</code>, <code>ActivityStatus</code> พร้อมส่วนขยายข้อความสถานะภาษาไทย และข้อมูลทดสอบ <code>mockActivities</code> 6 รายการ</td>
+      </tr>
+      <tr>
+        <td><code>widgets/activity_badges.dart</code></td>
+        <td>แยก Widget <code>ActivityCategoryBadge</code> และ <code>ActivityStatusBadge</code> เพื่อใช้ร่วมกันระหว่างหน้ารายการและหน้ารายละเอียด</td>
+      </tr>
+      <tr>
+        <td><code>screens/main_tab_screen.dart</code></td>
+        <td>หน้าจอหลักใช้ <code>IndexedStack</code> เก็บหน้า <code>ActivityListScreen</code>, แท็บทักษะ และแท็บโปรไฟล์ ร่วมกับ <code>BottomNavigationBar</code></td>
+      </tr>
+      <tr>
+        <td><code>screens/activity_list_screen.dart</code></td>
+        <td>แสดงการ์ดกิจกรรมแบบเลื่อนได้ เมื่อผู้ใช้แตะที่การ์ดจะเรียก <code>Navigator.push</code> ส่งอ็อบเจกต์ <code>Activity</code> ไปหน้าถัดไป</td>
+      </tr>
+      <tr>
+        <td><code>screens/activity_detail_screen.dart</code></td>
+        <td>รับ <code>Activity</code> ผ่าน Constructor แสดงชื่อ รหัส สถานะ หมวดหมู่ วัน-เวลา สถานที่ และปุ่ม <code>กลับไปหน้ารายการ</code> เรียก <code>Navigator.pop</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. ตารางกรณีทดสอบ (Test Cases)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 9%;">รหัส</th>
+        <th style="width: 22%;">กรณีใช้งาน</th>
+        <th style="width: 31%;">ขั้นตอนการทดลอง</th>
+        <th style="width: 28%;">ผลลัพธ์ที่สังเกตได้จริง</th>
+        <th style="width: 10%;">ผลลัพธ์</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>TC-01</strong></td>
+        <td>เปิดหน้าแรกแท็บกิจกรรม</td>
+        <td>เปิดแอปบน Pixel 8 Emulator</td>
+        <td>แสดงรายการกิจกรรม 6 รายการและแถบเมนู 3 แท็บด้านล่าง</td>
+        <td><span class="status-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>TC-02</strong></td>
+        <td>ส่งข้อมูลผ่าน Route Stack</td>
+        <td>กดการ์ดกิจกรรมรหัส <code>1</code></td>
+        <td>เปิด <code>ActivityDetailScreen</code> แสดงข้อมูลรหัส <code>1</code> ครบถ้วน</td>
+        <td><span class="status-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>TC-03</strong></td>
+        <td>ย้อนกลับด้วย <code>Navigator.pop</code></td>
+        <td>กดปุ่ม <code>กลับไปหน้ารายการ</code></td>
+        <td>ถอดหน้าจอรายละเอียดออกจาก Stack กลับมาหน้ารายการได้ทันที</td>
+        <td><span class="status-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>TC-04</strong></td>
+        <td>เลื่อนรายการและสลับแท็บทักษะ</td>
+        <td>เลื่อนรายการลงแล้วกดแท็บ <code>ทักษะ</code></td>
+        <td>แสดงหน้า <code>หน้าทักษะ (Skills)</code> พร้อมไอคอนและ AppBar</td>
+        <td><span class="status-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>TC-05</strong></td>
+        <td>สลับไปยังแท็บโปรไฟล์</td>
+        <td>กดแท็บ <code>โปรไฟล์</code></td>
+        <td>แสดงหน้า <code>หน้าโปรไฟล์ (Profile)</code> ถูกต้อง</td>
+        <td><span class="status-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>TC-06</strong></td>
+        <td>รักษาสถานะด้วย <code>IndexedStack</code></td>
+        <td>กดสลับกลับมาที่แท็บ <code>กิจกรรม</code></td>
+        <td>ตำแหน่งการเลื่อนรายการยังคงอยู่ที่เดิม ไม่รีเซ็ตกลับด้านบน</td>
+        <td><span class="status-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>TC-07</strong></td>
+        <td>ส่งข้อมูลกิจกรรมสถานะอื่น</td>
+        <td>กดการ์ดกิจกรรมรหัส <code>6</code> (ปิดรับสมัคร)</td>
+        <td>หน้ารายละเอียดแสดงรหัส <code>6</code>, หมวด <code>สุขภาพ</code>, สถานะ <code>ปิดรับสมัคร</code></td>
+        <td><span class="status-pass">PASS</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. ภาพผลการทดลองใช้งานจริงและคำอธิบายกรณีใช้งาน</h2>
+  <p>ภาพหน้าจอทั้งหมดบันทึกจากการรันแอปพลิเคชันจริงบน Android Emulator (<code>Pixel_8</code> ความละเอียด 1080×2400)</p>
+
+  <div class="shot-grid-2">
+    <div class="shot-card">
+      <img src="../screenshots/01_tab_activities.png" alt="TC-01 หน้าแรกแท็บกิจกรรม" />
+      <div class="shot-title">TC-01: แท็บ 0 หน้าแรก (รายการกิจกรรมนิสิต)</div>
+      <p class="shot-desc">
+        หน้าจอเริ่มต้นใน <code>MainTabScreen</code> แสดงแท็บ <strong>กิจกรรม</strong> ที่ Index 0
+        พร้อมรายการกิจกรรมจาก <code>mockActivities</code> และแถบ <code>BottomNavigationBar</code> ด้านล่าง
+      </p>
+    </div>
+    <div class="shot-card">
+      <img src="../screenshots/02_activity_detail_push.png" alt="TC-02 หน้ารายละเอียดกิจกรรม" />
+      <div class="shot-title">TC-02 &amp; TC-03: เปิดหน้ารายละเอียด (Route Stack Push/Pop)</div>
+      <p class="shot-desc">
+        เมื่อแตะที่การ์ดรายการแรก ระบบเรียก <code>Navigator.push</code> ส่งอ็อบเจกต์ <code>Activity</code>
+        รหัส <code>1</code> มาแสดงครบทุกฟิลด์ และกดปุ่ม <strong>กลับไปหน้ารายการ</strong> เพื่อ <code>Navigator.pop</code>
+      </p>
+    </div>
+  </div>
+
+  <div class="shot-grid-3">
+    <div class="shot-card">
+      <img src="../screenshots/03_tab_activities_scrolled.png" alt="TC-04 ก่อนสลับแท็บ" />
+      <div class="shot-title">ก่อนสลับแท็บ: เลื่อนรายการลง</div>
+      <p class="shot-desc">
+        เลื่อนหน้า <code>ActivityListScreen</code> ลงมาจนเห็นกิจกรรมรหัส 3–6 เพื่อเตรียมทดสอบการรักษาสถานะด้วย <code>IndexedStack</code>
+      </p>
+    </div>
+    <div class="shot-card">
+      <img src="../screenshots/04_tab_skills.png" alt="TC-04 แท็บทักษะ" />
+      <div class="shot-title">TC-04: สลับไปแท็บ "ทักษะ"</div>
+      <p class="shot-desc">
+        กดเมนู <strong>ทักษะ</strong> (Index 1) ระบบอัปเดต <code>_currentIndex = 1</code> แสดงหน้าจอ <code>หน้าทักษะ (Skills)</code>
+      </p>
+    </div>
+    <div class="shot-card">
+      <img src="../screenshots/05_tab_profile.png" alt="TC-05 แท็บโปรไฟล์" />
+      <div class="shot-title">TC-05: สลับไปแท็บ "โปรไฟล์"</div>
+      <p class="shot-desc">
+        กดเมนู <strong>โปรไฟล์</strong> (Index 2) ระบบอัปเดต <code>_currentIndex = 2</code> แสดงหน้าจอ <code>หน้าโปรไฟล์ (Profile)</code>
+      </p>
+    </div>
+  </div>
+
+  <div class="shot-grid-2">
+    <div class="shot-card">
+      <img src="../screenshots/06_indexedstack_preserved.png" alt="TC-06 IndexedStack รักษาสถานะ" />
+      <div class="shot-title">TC-06: กลับมาแท็บ "กิจกรรม" (IndexedStack Preserved)</div>
+      <p class="shot-desc">
+        เมื่อกดกลับมาที่แท็บ <strong>กิจกรรม</strong> ตำแหน่งการเลื่อนของ <code>ListView.builder</code> ยังคงค้างอยู่ที่รายการ 3–6 เหมือนเดิมทุกประการ
+        ยืนยันว่า <code>IndexedStack</code> รักษา State ของแต่ละแท็บไว้ได้จริง
+      </p>
+    </div>
+    <div class="shot-card">
+      <img src="../screenshots/07_detail_closed_status.png" alt="TC-07 รายละเอียดกิจกรรมรหัส 6" />
+      <div class="shot-title">TC-07: ส่งข้อมูลกิจกรรมรหัส 6 (ปิดรับสมัคร)</div>
+      <p class="shot-desc">
+        ทดสอบกดการ์ดรายการสุดท้าย ระบบส่งอ็อบเจกต์ <code>Activity</code> รหัส <code>6</code> (หมวด <code>สุขภาพ</code>,
+        สถานะ <code>ปิดรับสมัคร</code>) มาแสดงบน <code>ActivityDetailScreen</code> ได้ถูกต้อง
+      </p>
+    </div>
+  </div>
+
+  <h2>5. ผลการตรวจสอบอัตโนมัติ (Static Analysis &amp; Widget Test)</h2>
+  <div class="test-box">
+    <strong>ผลการรันคำสั่ง <code>flutter analyze</code> และ <code>flutter test</code>:</strong>
+    <pre>Analyzing my_app...
+No issues found! (ran in 1.6s)
+
+00:00 +0: loading L:/my_app/test/widget_test.dart
+00:00 +0: BottomNavigationBar switches tabs and IndexedStack preserves scroll state
+00:01 +1: Tapping an activity card pushes ActivityDetailScreen with data and pops back
+00:01 +2: All tests passed!</pre>
+  </div>
+
+  <h2>6. สรุปผลการปฏิบัติการ</h2>
+  <p>
+    แอปพลิเคชันบันทึกกิจกรรมสามารถทำงานได้ครบถ้วนตามวัตถุประสงค์ทั้ง 3 ข้อของบทปฏิบัติการ โดยรวมข้อดีของดีไซน์ UI เดิมจาก Lab 03
+    เข้ากับระบบนำทางแบบ <code>BottomNavigationBar</code> + <code>IndexedStack</code> และ <code>Route Stack</code>
+    (<code>Navigator.push</code> / <code>Navigator.pop</code>) พร้อมผ่านการทดสอบทั้งบน Android Emulator จริงและ Automated Widget Test ครบ 100%
+  </p>
+</body>
+</html>
