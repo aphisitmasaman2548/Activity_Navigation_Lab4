@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 /// สถานะของกิจกรรม
 enum ActivityStatus {
   open,     // เปิดรับสมัคร
@@ -28,6 +30,8 @@ class Activity {
   final String time;
   final String location;
   final ActivityStatus status;
+  final IconData icon;
+  final String imagePath;
 
   const Activity({
     required this.id,
@@ -37,10 +41,12 @@ class Activity {
     required this.time,
     required this.location,
     required this.status,
+    required this.icon,
+    required this.imagePath,
   });
 }
 
-/// ข้อมูลตัวอย่างกิจกรรมสำหรับนำไปแสดงผลบนหน้าจอ
+/// ข้อมูลตัวอย่างกิจกรรม 5 รายการสำหรับนำไปแสดงผลบนหน้าจอ
 final List<Activity> mockActivities = [
   const Activity(
     id: '1',
@@ -50,6 +56,8 @@ final List<Activity> mockActivities = [
     time: '09:00 - 16:00 น.',
     location: 'ห้องปฏิบัติการคอมพิวเตอร์ 402',
     status: ActivityStatus.open,
+    icon: Icons.code,
+    imagePath: 'assets/images/activity_1.jpg',
   ),
   const Activity(
     id: '2',
@@ -59,6 +67,8 @@ final List<Activity> mockActivities = [
     time: 'ตลอด 3 วัน 2 คืน',
     location: 'โรงเรียนบ้านหนองขาม จ.นครนายก',
     status: ActivityStatus.open,
+    icon: Icons.volunteer_activism,
+    imagePath: 'assets/images/activity_2.jpg',
   ),
   const Activity(
     id: '3',
@@ -68,6 +78,8 @@ final List<Activity> mockActivities = [
     time: '16:30 - 20:00 น.',
     location: 'อาคารศูนย์กีฬาและนันทนาการ 2',
     status: ActivityStatus.ongoing,
+    icon: Icons.sports_soccer,
+    imagePath: 'assets/images/activity_3.jpg',
   ),
   const Activity(
     id: '4',
@@ -77,6 +89,8 @@ final List<Activity> mockActivities = [
     time: '13:00 - 16:30 น.',
     location: 'ห้องประชุมใหญ่ ชั้น 3 คณะวิทยาการสารสนเทศ',
     status: ActivityStatus.open,
+    icon: Icons.menu_book,
+    imagePath: 'assets/images/activity_4.jpg',
   ),
   const Activity(
     id: '5',
@@ -86,14 +100,7 @@ final List<Activity> mockActivities = [
     time: '09:00 - 15:00 น.',
     location: 'ลานกิจกรรมอเนกประสงค์ ชั้น 1',
     status: ActivityStatus.closed,
-  ),
-  const Activity(
-    id: '6',
-    title: 'กิจกรรมร่วมใจบริจาคโลหิตเพื่อโรงพยาบาลศูนย์',
-    category: 'สุขภาพ',
-    date: '24 ธ.ค. 2026',
-    time: '09:00 - 14:00 น.',
-    location: 'อาคารกิจกรรมนิสิต ชั้น 1',
-    status: ActivityStatus.closed,
+    icon: Icons.lightbulb_outline,
+    imagePath: 'assets/images/activity_5.jpg',
   ),
 ];

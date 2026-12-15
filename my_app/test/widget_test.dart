@@ -6,19 +6,28 @@ import 'package:my_app/screens/activity_detail_screen.dart';
 
 void main() {
   testWidgets(
-    'BottomNavigationBar switches tabs and IndexedStack preserves scroll state',
+    'Displays 5 activities with distinct icons and preserves IndexedStack state',
     (WidgetTester tester) async {
+      // Set compact viewport height so ListView scrolls even with 5 ListTiles.
+      tester.view.physicalSize = const Size(400, 320);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
       await tester.pumpWidget(const MyApp());
 
-      expect(find.text('รายการกิจกรรมนิสิต'), findsOneWidget);
+      expect(find.text('กิจกรรมที่ลงทะเบียน'), findsOneWidget);
+      expect(mockActivities.length, 5);
+      expect(mockActivities.map((a) => a.icon).toSet().length, 5);
       expect(find.byType(IndexedStack), findsOneWidget);
 
       // Scroll down on the activity list before switching tabs.
       final listFinder = find.byType(Scrollable).first;
-      await tester.drag(listFinder, const Offset(0, -300));
+      await tester.drag(listFinder, const Offset(0, -150));
       await tester.pumpAndSettle();
 
-      final initialOffset = tester.state<ScrollableState>(listFinder).position.pixels;
+      final initialOffset =
+          tester.state<ScrollableState>(listFinder).position.pixels;
       expect(initialOffset, greaterThan(0));
 
       // Switch to ทักษะ tab.
@@ -34,35 +43,37 @@ void main() {
       // Switch back to กิจกรรม tab and verify scroll position is preserved.
       await tester.tap(find.text('กิจกรรม'));
       await tester.pumpAndSettle();
-      final restoredOffset = tester.state<ScrollableState>(listFinder).position.pixels;
+      final restoredOffset =
+          tester.state<ScrollableState>(listFinder).position.pixels;
       expect(restoredOffset, equals(initialOffset));
     },
   );
 
   testWidgets(
-    'Tapping an activity card pushes ActivityDetailScreen with data and pops back',
+    'Tapping an activity pushes ActivityDetailScreen with image and data, then pops back',
     (WidgetTester tester) async {
       await tester.pumpWidget(const MyApp());
 
       final firstActivity = mockActivities.first;
 
-      // Tap the first activity card to push ActivityDetailScreen.
       await tester.tap(find.text(firstActivity.title));
       await tester.pumpAndSettle();
 
       expect(find.byType(ActivityDetailScreen), findsOneWidget);
       expect(find.text('รายละเอียดกิจกรรม'), findsOneWidget);
-      expect(find.text(firstActivity.title), findsOneWidget);
-      expect(find.text(firstActivity.id), findsOneWidget);
-      expect(find.text(firstActivity.status.label), findsAtLeastNWidgets(1));
-      expect(find.text(firstActivity.location), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.text('ชื่อกิจกรรม: ${firstActivity.title}'), findsOneWidget);
+      expect(find.text('รหัสกิจกรรม: ${firstActivity.id}'), findsOneWidget);
+      expect(
+        find.text('สถานะปัจจุบัน: ${firstActivity.status.label}'),
+        findsOneWidget,
+      );
 
-      // Tap back button to pop back to the activity list.
       await tester.tap(find.text('กลับไปหน้ารายการ'));
       await tester.pumpAndSettle();
 
       expect(find.byType(ActivityDetailScreen), findsNothing);
-      expect(find.text('รายการกิจกรรมนิสิต'), findsOneWidget);
+      expect(find.text('กิจกรรมที่ลงทะเบียน'), findsOneWidget);
     },
   );
 }

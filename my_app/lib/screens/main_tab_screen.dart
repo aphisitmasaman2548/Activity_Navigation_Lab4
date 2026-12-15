@@ -10,105 +10,36 @@ class MainTabScreen extends StatefulWidget {
 }
 
 class _MainTabScreenState extends State<MainTabScreen> {
-  int _currentIndex = 0;
+  int _currentIndex = 0; // ตัวแปรเก็บตำแหน่งแท็บปัจจุบัน
 
+  // กำหนดหน้าจอของแต่ละแท็บ
   final List<Widget> _pages = const [
-    ActivityListScreen(),
-    _PlaceholderTabPage(
-      title: 'ทักษะ',
-      message: 'หน้าทักษะ (Skills)',
-      icon: Icons.badge_outlined,
-    ),
-    _PlaceholderTabPage(
-      title: 'โปรไฟล์',
-      message: 'หน้าโปรไฟล์ (Profile)',
-      icon: Icons.person_outline,
-    ),
+    ActivityListScreen(), // แท็บ 0: กิจกรรม
+    Center(child: Text('หน้าทักษะ (Skills)')), // แท็บ 1: ทักษะ (รอพัฒนา)
+    Center(child: Text('หน้าโปรไฟล์ (Profile)')), // แท็บ 2: โปรไฟล์ (รอพัฒนา)
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // ใช้ IndexedStack เพื่อรักษาสถานะ (State) ของแต่ละแท็บไว้เมื่อสลับหน้า
+      // ใช้ IndexedStack เพื่อรักษาสถานะ (State) ของแต่ละหน้าไว้
       body: IndexedStack(
         index: _currentIndex,
         children: _pages,
       ),
+      // สร้าง BottomNavigationBar
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) {
           setState(() {
-            _currentIndex = index;
+            _currentIndex = index; // สลับหน้าจอเมื่อกดแท็บ
           });
         },
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: Colors.indigo.shade600,
-        unselectedItemColor: Colors.grey.shade600,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.event),
-            label: 'กิจกรรม',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.badge),
-            label: 'ทักษะ',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'โปรไฟล์',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.event), label: 'กิจกรรม'),
+          BottomNavigationBarItem(icon: Icon(Icons.badge), label: 'ทักษะ'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'โปรไฟล์'),
         ],
-      ),
-    );
-  }
-}
-
-/// หน้าจอตัวอย่างสำหรับแท็บที่รอพัฒนาเพิ่มเติม
-class _PlaceholderTabPage extends StatelessWidget {
-  final String title;
-  final String message;
-  final IconData icon;
-
-  const _PlaceholderTabPage({
-    required this.title,
-    required this.message,
-    required this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF6F8FA),
-      appBar: AppBar(
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.indigo.shade600,
-        foregroundColor: Colors.white,
-        elevation: 0,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 56, color: Colors.indigo.shade300),
-            const SizedBox(height: 12),
-            Text(
-              message,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                color: Colors.grey.shade700,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
